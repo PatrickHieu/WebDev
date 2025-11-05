@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Chat Application</title>
+    <style>
+        body {
+            margin: 0;
+            padding-bottom: 3rem;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        #messages {
+            list-style-type: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        #messages li {
+            padding: 0.5rem 1rem;
+        }
+
+        #messages li:nth-child(odd) {
+            background: #efefef;
+        }
+
+        #form {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 0.25rem;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            display: flex;
+        }
+
+        #input {
+            border: none;
+            padding: 0 1rem;
+            flex-grow: 1;
+            border-radius: 2rem;
+            margin: 0.25rem;
+        }
+
+        #input:focus {
+            outline: none;
+        }
+
+        #form button {
+            background: #337bff;
+            border: none;
+            padding: 0 1rem;
+            margin: 0.25rem;
+            border-radius: 3px;
+            outline: none;
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body>
+    <ul id="messages"></ul>
+    <form id="form" action="">
+        <input id="input" autocomplete="off" placeholder="Nhập tin nhắn..." /><button>Gửi</button>
+    </form>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script>
+        // 1. Kết nối đến server Socket.IO
+        const socket = io();
+
+        // 2. Lấy các phần tử DOM
+        const form = document.getElementById('form');
+        const input = document.getElementById('input');
+        const messages = document.getElementById('messages');
+
+        // 3. Gửi tin nhắn khi form được submit
+        form.addEventListener('submit', (e) => {
+            e.preventDefault(); // Ngăn trang web tải lại
+            if (input.value) {
+                // Gửi sự kiện 'chat message' lên server, kèm theo nội dung tin nhắn
+                socket.emit('chat message', input.value);
+                input.value = ''; // Xóa nội dung trong ô input
+            }
+        });
+
+        // 4. Lắng nghe tin nhắn từ server
+        socket.on('chat message', (msg) => {
+            const item = document.createElement('li');
+            item.textContent = msg;
+            messages.appendChild(item);
+            window.scrollTo(0, document.body.scrollHeight); // Tự động cuộn xuống cuối
+        });
+    </script>
+</body>
+
+</html>

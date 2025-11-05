@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tìm kiếm Ajax với PHP</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+        }
+
+        #search-box {
+            font-size: 1.2rem;
+            padding: 8px;
+            width: 300px;
+        }
+
+        #results {
+            margin-top: 10px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            width: 316px;
+        }
+
+        #results p {
+            margin: 0;
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        #results p:last-child {
+            border-bottom: none;
+        }
+
+        .no-result {
+            color: #888;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Tìm kiếm tên trái cây</h2>
+    <label for="search-box">Nhập tên:</label>
+    <input type="text" id="search-box">
+
+    <div id="results"></div>
+
+    <script>
+        // Lấy các phần tử DOM
+        const searchBox = document.getElementById('search-box');
+        const resultsDiv = document.getElementById('results');
+
+        // Thêm sự kiện 'input' (hoạt động mỗi khi gõ phím, dán, v.v.)
+        searchBox.addEventListener('input', function () {
+            // Lấy giá trị từ ô tìm kiếm
+            const query = this.value;
+
+            // Nếu ô tìm kiếm trống, dọn dẹp kết quả và dừng lại
+            if (query.trim() === '') {
+                resultsDiv.innerHTML = '';
+                return;
+            }
+
+            // Thực hiện cuộc gọi Ajax bằng Fetch API
+            // Gửi 'query' đến 'search.php' qua tham số URL (?q=)
+            fetch(`search.php?q=${encodeURIComponent(query)}`)
+                .then(response => {
+                    // Chuyển đổi phản hồi thành JSON
+                    return response.json();
+                })
+                .then(data => {
+                    // Hiển thị kết quả
+                    displayResults(data);
+                })
+                .catch(error => {
+                    console.error('Đã xảy ra lỗi:', error);
+                    resultsDiv.innerHTML = '<p class="no-result">Lỗi khi tải dữ liệu.</p>';
+                });
+        });
+
+        // Hàm để hiển thị kết quả lên giao diện
+        function displayResults(data) {
+            // Xóa kết quả cũ
+            resultsDiv.innerHTML = '';
+
+            // Nếu không có dữ liệu trả về
+            if (data.length === 0) {
+                resultsDiv.innerHTML = '<p class="no-result">Không tìm thấy kết quả.</p>';
+                return;
+            }
+
+            // Lặp qua mảng dữ liệu và tạo thẻ <p> cho mỗi kết quả
+            data.forEach(item => {
+                const resultItem = document.createElement('p');
+                resultItem.textContent = item;
+                resultsDiv.appendChild(resultItem);
+            });
+        }
+    </script>
+
+</body>
+
+</html>

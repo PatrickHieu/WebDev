@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: grid;
+            place-items: center;
+            min-height: 100vh;
+            background-color: #f0f0f0;
+        }
+
+        h1 {
+            font-size: 3rem;
+            color: #333;
+        }
+
+        #server-time {
+            font-weight: bold;
+            color: #007bff;
+            min-width: 150px;
+            /* Giữ chiều rộng ổn định */
+            display: inline-block;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <h1>
+        Thời gian Server:
+        <span id="server-time">Đang tải...</span>
+    </h1>
+
+    <script src="/app.js"></script>
+</body>
+
+</html>
